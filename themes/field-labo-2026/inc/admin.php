@@ -115,9 +115,14 @@
     </ul>
     
     <p class="quick-action-label">
-      FAQを編集
+      ABOUT & CONTACTを編集
     </p>
     <ul class="quick-action">
+      <li>
+        <a href="<?php echo admin_url() . 'post.php?post=314&action=edit'; ?>" class="quick-action-button">
+          ABOUT
+        </a>
+      </li>
       <li>
         <a href="<?php echo admin_url() . 'edit.php?post_type=faq'; ?>" class="quick-action-button">
           FAQ
