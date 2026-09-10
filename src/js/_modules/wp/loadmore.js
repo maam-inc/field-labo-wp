@@ -65,6 +65,13 @@ export default class LoadMore {
             }
           });
           this.list.appendChild(template.content);
+          document.dispatchEvent(
+            new CustomEvent('archive:items-added', {
+              detail: {
+                container: this.list,
+              },
+            })
+          );
 
           const anim = new LoadMoreAnim;
           anim.fadeIn(newItem)
