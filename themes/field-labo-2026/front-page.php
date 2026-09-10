@@ -5,9 +5,11 @@
     $paged = get_query_var('paged') ?: 1;
 
     $args = [
-      'post_type' => ['top'],
+      'post_type' => 'top',
       'paged' => $paged,
       'post_status' => 'publish',
+      'orderby' => 'menu_order',
+      'order' => 'ASC',
     ];
     $query = new WP_Query($args);
   }
