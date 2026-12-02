@@ -15,7 +15,7 @@
             <li><a href="https://jp.pinterest.com/field_labo/" target="_blank"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/common/icon-pinterest.svg" alt="pinterest"/></a></li>
             <li><a href="https://www.houzz.jp/pro/field-labo" target="_blank"><img src="<?php echo esc_url(get_template_directory_uri()); ?>/assets/images/common/icon-home.svg" alt="houzz"/></a></li>
           </ul>
-          <p class="l-footer__copyright f-inter-B">©FIELD LABO  ALL RIGHTS RESERVED.</p>
+          <p class="l-footer__copyright f-inter-B">© FIELD LABO  ALL RIGHTS RESERVED.</p>
           <div class="c-toTop">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33.595 33.595">
               <rect class="cls-2" width="33.595" height="33.595"/>

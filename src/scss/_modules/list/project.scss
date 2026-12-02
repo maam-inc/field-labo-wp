@@ -68,7 +68,7 @@
 @include mq(pc){
   .projects{
     &__gallery{
-      margin: 5px auto 0;
+      margin: 7px auto 0;
 
       &-item{
         // height: 270px;
@@ -104,7 +104,7 @@
         }
 
         &:not(:first-child){
-          margin-top: 5px;
+          margin-top: 7px;
         }
       }
 
@@ -114,26 +114,31 @@
       
       &--prev, &--next{
         width: 36px;
-      }
-    }
-  }  
-}
-
-// hover 
-@include mq(pc){
-  .projects{
-    &__gallery{
-      &--prev, &--next{
-        width: 36px;
+        opacity: 0;
+        transition: opacity .4s, left .4s, right .4s;
       }
 
       &--prev{
-        left: 0px
+        left: -36px;
       }
 
       &--next{
-        right: 0;
+        right: -36px;
+      }
+
+      &-swiper:hover, &-swiper:focus-within{
+        .projects__gallery--prev, .projects__gallery--next{
+          opacity: 1;
+        }
+
+        .projects__gallery--prev{
+          left: 0;
+        }
+
+        .projects__gallery--next{
+          right: 0;
+        }
       }
     }
-  }  
+  }
 }

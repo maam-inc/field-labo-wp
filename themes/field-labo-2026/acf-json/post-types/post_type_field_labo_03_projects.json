@@ -1,0 +1,26 @@
+{
+    "key": "post_type_field_labo_03_projects",
+    "title": "Projects",
+    "menu_order": 3,
+    "active": true,
+    "post_type": "projects",
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Projects",
+        "singular_name": "Projects"
+    },
+    "public": true,
+    "show_in_rest": true,
+    "supports": [
+        "title",
+        "editor"
+    ],
+    "has_archive": true,
+    "has_archive_slug": "projects",
+    "rewrite": {
+        "permalink_rewrite": "post_type_key",
+        "feeds": true,
+        "pages": true,
+        "with_front": true
+    }
+}

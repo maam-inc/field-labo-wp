@@ -1,0 +1,25 @@
+{
+    "key": "post_type_field_labo_05_faq",
+    "title": "FAQ",
+    "menu_order": 5,
+    "active": true,
+    "post_type": "faq",
+    "advanced_configuration": true,
+    "labels": {
+        "name": "FAQ",
+        "singular_name": "FAQ"
+    },
+    "public": true,
+    "show_in_rest": true,
+    "supports": [
+        "title",
+        "page-attributes"
+    ],
+    "has_archive": true,
+    "rewrite": {
+        "permalink_rewrite": "post_type_key",
+        "feeds": true,
+        "pages": true,
+        "with_front": true
+    }
+}

@@ -27,6 +27,7 @@ export default class Gallery {
     this.maxPages = 1
     this.hasMore = true
     this.isLoading = false
+    this.pendingReset = false
 
     // SORT
     // カテゴリと並び順の現在値。APIリクエスト時のパラメータになる。
@@ -132,7 +133,7 @@ export default class Gallery {
       if(!btn) return
 
       const sort = btn.dataset.sort
-      if(!sort || sort === this.currentSort) return
+      if(!sort || (sort === this.currentSort && sort !== 'random')) return
 
       this.currentSort = sort
       this.currentPage = 1
@@ -190,7 +191,10 @@ export default class Gallery {
   // ------------------------------
   // **** 取得 ****
   async fetchInspoPosts({ page = 1, reset = false } = {}) {
-    if(this.isLoading) return
+    if(this.isLoading) {
+      if(reset) this.pendingReset = true
+      return
+    }
 
     // phpで作成した独自API
     const params = new URLSearchParams({
@@ -212,7 +216,8 @@ export default class Gallery {
     this.updateMoreBtn()
 
     try {
-      const res = await fetch(apiUrl);
+      const options = params.get('sort') === 'random' ? { cache: 'no-store' } : undefined
+      const res = await fetch(apiUrl, options);
 
       if(!res.ok) throw new Error(`API request failed: ${res.status}`)
       const data = await res.json();
@@ -232,7 +237,12 @@ export default class Gallery {
       console.error('[inspo api] error:', error)
     } finally {
       this.isLoading = false
-      this.updateMoreBtn()
+      if(this.pendingReset) {
+        this.pendingReset = false
+        this.fetchInspoPosts({ page: 1, reset: true })
+      } else {
+        this.updateMoreBtn()
+      }
     }
   }
 
@@ -258,6 +268,7 @@ export default class Gallery {
 
       const item = clone.querySelector('.js-galleryItem')
       const btn = clone.querySelector('.js-modalOpen')
+      const thumb = clone.querySelector('.c-thumbnail__main_img')
       const webPimg = clone.querySelector('source')
       const img = clone.querySelector('img')
       const ttl = clone.querySelector('.c-thumbnail__title')
@@ -265,6 +276,7 @@ export default class Gallery {
       if(item) item.dataset.postId = post.id
       if(item) addedItems.push(item)
       if(btn) btn.dataset.post = post.id
+      if(thumb) thumb.classList.toggle('is-frame', post.is_frame === true)
       if(img) {
         // 一覧カードの画像とタイトルをAPIレスポンスで埋める。
         webPimg.srcset = `${post.image}.webp` || ''
@@ -315,6 +327,7 @@ export default class Gallery {
       url: image.url || image.image || '',
       width: image.width || image.image_width || '',
       height: image.height || image.image_height || '',
+      isFrame: image.is_frame === true,
     }
   }
 
@@ -678,8 +691,10 @@ export default class Gallery {
         if(!img.url) return
 
         const imgClone = imgTemplate.content.cloneNode(true)
+        const frame = imgClone.querySelector('.topContents__modal-img')
         const imgEl = imgClone.querySelector('img')
         const webPEl = imgClone.querySelector('source')
+        if(frame) frame.classList.toggle('is-frame', img.isFrame === true)
         if(imgEl) {
           webPEl.srcset = `${img.url}.webp`
           imgEl.src = img.url
@@ -741,10 +756,11 @@ export default class Gallery {
         const linkText = linkClone.querySelector('.related_article-text p')
         const linkBtn = linkClone.querySelector('.related_article-inner')
         const genre = linkClone.querySelector('.related_article-genre')
+        const label = link.post_type === 'blog' ? 'blog & note' : link.post_type || ''
 
         if(linkText) linkText.textContent = `${link.title || ''}`
         if(linkBtn) linkBtn.href = link.url || '#'
-        if(genre) genre.textContent = `(${link.post_type || ''})`
+        if(genre) genre.textContent = `(${label})`
 
         articleWrap.appendChild(linkClone)
       })

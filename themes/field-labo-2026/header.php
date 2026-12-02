@@ -5,25 +5,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="google-site-verification" content="hd3JBvPgqDhIZvCyZqtMcokLNrIx6za0-nVhSFKaspI" />
-    <meta name="p:domain_verify" content="6ae4222cac44be1ee392005051150c5f" />
+    <?php if (!defined('WPSEO_VERSION')) : ?>
+      <?php
+        $meta = field_labo_meta();
+        remove_action('wp_head', 'rel_canonical');
+      ?>
+      <meta name="google-site-verification" content="hd3JBvPgqDhIZvCyZqtMcokLNrIx6za0-nVhSFKaspI" />
+      <meta name="p:domain_verify" content="6ae4222cac44be1ee392005051150c5f" />
 
-    <!-- META -->
-    <?php require get_template_directory() . '/inc/meta-data.php'; ?>
-    <title><?php echo esc_html($output_title); ?></title>
-    <meta name="description" content="<?php echo esc_attr($description); ?>">
-    <link rel="canonical" href="<?php echo esc_url($page_url); ?>">
-    <meta property="og:title" content="<?php echo esc_attr($title); ?>">
-    <meta property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
-    <meta property="og:description" content="<?php echo esc_attr($description); ?>">
-    <meta property="og:url" content="<?php echo esc_url($page_url); ?>">
-    <meta property="og:type" content="<?php echo esc_attr($page_type); ?>">
-    <meta property="og:image" content="<?php echo esc_url($ogp_img); ?>">
-    
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="<?php echo esc_attr($title); ?>">
-    <meta name="twitter:description" content="<?php echo esc_attr($description); ?>">
-    <meta name="twitter:image" content="<?php echo esc_url($ogp_img); ?>">
+      <!-- META -->
+      <title><?php echo esc_html($meta['output_title']); ?></title>
+      <meta name="description" content="<?php echo esc_attr($meta['description']); ?>">
+      <link rel="canonical" href="<?php echo esc_url($meta['page_url']); ?>">
+      <meta property="og:title" content="<?php echo esc_attr($meta['title']); ?>">
+      <meta property="og:site_name" content="<?php echo esc_attr(get_bloginfo('name')); ?>">
+      <meta property="og:description" content="<?php echo esc_attr($meta['description']); ?>">
+      <meta property="og:url" content="<?php echo esc_url($meta['page_url']); ?>">
+      <meta property="og:type" content="<?php echo esc_attr($meta['page_type']); ?>">
+      <meta property="og:image" content="<?php echo esc_url($meta['ogp_img']); ?>">
+
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="<?php echo esc_attr($meta['title']); ?>">
+      <meta name="twitter:description" content="<?php echo esc_attr($meta['description']); ?>">
+      <meta name="twitter:image" content="<?php echo esc_url($meta['ogp_img']); ?>">
+    <?php endif; ?>
 
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.ico" sizes="32x32">
     <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.svg" type="image/svg+xml">

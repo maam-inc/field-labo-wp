@@ -114,6 +114,8 @@
   });
 
   function field_labo_get_image_data($image) {
+    $is_frame = !empty($image['bg']);
+    $image = $image['ph'] ?? $image;
     $url = '';
     $width = '';
     $height = '';
@@ -161,6 +163,7 @@
       'url' => $url,
       'width' => $width ? (int) $width : '',
       'height' => $height ? (int) $height : '',
+      'is_frame' => $is_frame,
     ];
   }
 
@@ -227,6 +230,7 @@
         'image' => $image['url'],
         'image_width' => $image['width'],
         'image_height' => $image['height'],
+        'is_frame' => $image['is_frame'],
       ];
     }
 

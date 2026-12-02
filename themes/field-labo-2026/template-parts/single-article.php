@@ -1,12 +1,24 @@
 <?php
-  $thumb = get_field('post_thumb');
-  $thumb = is_array($thumb) ? $thumb : [];
-  $thumb_pc = $thumb['img-pc'] ?? '';
-  $thumb_sp = $thumb['img-sp'] ?? '';
+  $post_type = get_post_type();
+
+  if ($post_type === 'projects') {
+    $post_main = get_field('post_main');
+    $post_main = is_array($post_main) ? $post_main : [];
+    $main_pc = is_array($post_main['main_pc'] ?? null) ? $post_main['main_pc'] : [];
+    $main_sp = is_array($post_main['main_sp'] ?? null) ? $post_main['main_sp'] : [];
+
+    $thumb_pc = $main_pc[0]['url'] ?? '';
+    $thumb_sp = $main_sp[0]['url'] ?? '';
+  } else {
+    $thumb = get_field('post_thumb');
+    $thumb = is_array($thumb) ? $thumb : [];
+    $thumb_pc = $thumb['img-pc'] ?? '';
+    $thumb_sp = $thumb['img-sp'] ?? '';
+  }
+
   $thumb_pc = $thumb_pc ?: $thumb_sp;
   $thumb_sp = $thumb_sp ?: $thumb_pc;
   $date = new DateTime(get_the_date('Y-m-d'));
-  $post_type = get_post_type();
   $post_type_labels = [
     'projects' => 'PROJECT',
     'blog' => 'BLOG & NOTE',

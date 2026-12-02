@@ -1,0 +1,22 @@
+{
+    "key": "post_type_field_labo_01_top",
+    "title": "TOPスライダー",
+    "menu_order": 1,
+    "active": true,
+    "post_type": "top",
+    "advanced_configuration": true,
+    "labels": {
+        "name": "TOPスライダー",
+        "singular_name": "TOPスライダー"
+    },
+    "public": true,
+    "show_in_rest": true,
+    "supports": [
+        "title"
+    ],
+    "publicly_queryable": false,
+    "exclude_from_search": true,
+    "rewrite": {
+        "permalink_rewrite": "no_permalink"
+    }
+}

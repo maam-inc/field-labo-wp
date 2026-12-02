@@ -22,7 +22,7 @@ body {
   padding-inline: vw(10);
 
   @include mq(pc) {
-    padding-block: 5px 74px;
+    padding-block: 7px 74px;
     padding-inline: 10px;
     
     &__wrapper {
@@ -137,6 +137,7 @@ body {
 .c-sns{
   display: flex;
   justify-content: space-between;
+  align-items: center;
   width: vw(274);
   margin-inline: auto;
 
@@ -158,6 +159,9 @@ body {
     li{
       width: vw(32);
 
+      &:nth-of-type(1){
+        width: vw(34);
+      }
       &:last-child{
         width: vw(25);
       }
@@ -172,6 +176,9 @@ body {
       li{
         width: 20px;
 
+        &:nth-of-type(1){
+          width: 22px;
+        }
         &:last-child{
           width: 16px;
         }
@@ -527,7 +534,7 @@ a[target="_blank"]:not(:has(img)){
       }
 
       &__container{
-        max-width: 990px;
+        // max-width: 990px;
         left:50%;
         translate: -50% -50%;
         width: per(990, 1082);

@@ -1,0 +1,25 @@
+{
+    "key": "post_type_field_labo_04_blog",
+    "title": "Blog & Note",
+    "menu_order": 4,
+    "active": true,
+    "post_type": "blog",
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Blog & Note",
+        "singular_name": "Blog & Note"
+    },
+    "public": true,
+    "show_in_rest": true,
+    "supports": [
+        "title",
+        "editor"
+    ],
+    "has_archive": true,
+    "rewrite": {
+        "permalink_rewrite": "post_type_key",
+        "feeds": true,
+        "pages": true,
+        "with_front": true
+    }
+}

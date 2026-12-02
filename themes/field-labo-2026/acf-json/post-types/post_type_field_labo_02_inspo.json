@@ -1,0 +1,20 @@
+{
+    "key": "post_type_field_labo_02_inspo",
+    "title": "Inspiration",
+    "menu_order": 2,
+    "active": true,
+    "post_type": "inspo",
+    "advanced_configuration": true,
+    "labels": {
+        "name": "Inspiration",
+        "singular_name": "Inspiration"
+    },
+    "public": true,
+    "show_in_rest": true,
+    "supports": [
+        "title"
+    ],
+    "taxonomies": [
+        "categorie"
+    ]
+}

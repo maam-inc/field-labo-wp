@@ -1,5 +1,7 @@
 import Swiper from 'swiper/bundle';
 
+const randomDelay = (min, max) => min + Math.random() * (max - min);
+
 export default class ProjectThumbSlider {
   init(target = document) {
     const elements = target.querySelectorAll(
@@ -13,8 +15,15 @@ export default class ProjectThumbSlider {
       new Swiper(element, {
         loop: true,
         autoplay: {
-          delay: 6000,
+          delay: randomDelay(2000, 6000),
           disableOnInteraction: false,
+        },
+        on: {
+          slideChange(swiper) {
+            if (!swiper.initialized) return;
+
+            swiper.params.autoplay.delay = randomDelay(4500, 7500);
+          },
         },
         speed: 600,
         effect: 'slide',

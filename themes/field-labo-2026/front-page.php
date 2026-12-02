@@ -69,7 +69,7 @@
             <div class="topContents__wrapper"> 
               
               <div class="topContents__head">
-                <h1 class="topContents__title f-inter-B">PHOTO GALLERY</h1>
+                <h1 class="topContents__title f-inter-B">INSPIRATION</h1>
                 <?php get_template_part('template-parts/select-sort', null, [ 'is_fixed' => false, ]); ?>
               </div>
               <?php get_template_part('template-parts/card-inspo'); ?>
